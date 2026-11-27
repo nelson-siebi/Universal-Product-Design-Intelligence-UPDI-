@@ -1,0 +1,9 @@
+# Generated local workspace installation (canonical source lives at repository root)
+.agents/skills/universal-product-design-intelligence/
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
