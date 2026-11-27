@@ -252,23 +252,35 @@ try {
         $InstalledRes.Count -eq 6
     ) ("Exit=$FreshExit; Mods=$($InstalledMods.Count); Res=$($InstalledRes.Count)")
 
-    # 7c. Safe update preserves user-created files and removes stale managed files
+    # 7c. Safe update preserves user-created files, blocks traversal/out-of-scope manifest entries, and removes valid stale managed files
     $UserFile = Join-Path $ExpectedTarget 'user-local-notes.md'
     $Sentinel = 'USER-OWNED-CONTENT-DO-NOT-OVERWRITE'
     [System.IO.File]::WriteAllText($UserFile, $Sentinel, (New-Object System.Text.UTF8Encoding($false)))
 
+    $OutsideFile = Join-Path $SandboxRoot 'outside-protected.txt'
+    $OutsideSentinel = 'OUTSIDE-FILE-MUST-NEVER-BE-DELETED'
+    [System.IO.File]::WriteAllText($OutsideFile, $OutsideSentinel, (New-Object System.Text.UTF8Encoding($false)))
+
     $StaleFile = Join-Path $ExpectedTarget 'modules\deprecated-module.md'
     [System.IO.File]::WriteAllText($StaleFile, 'stale', (New-Object System.Text.UTF8Encoding($false)))
     $ManifestObj = Get-Content -Path $InstalledManifest -Raw -Encoding UTF8 | ConvertFrom-Json
-    $UpdatedManaged = @($ManifestObj.managedFiles) + @('modules/deprecated-module.md')
+    $UpdatedManaged = @($ManifestObj.managedFiles) + @(
+        'modules/deprecated-module.md',
+        'user-local-notes.md',
+        '../../../outside-protected.txt',
+        'modules/../../../../outside-protected.txt'
+    )
     $ManifestObj.managedFiles = $UpdatedManaged
     [System.IO.File]::WriteAllText($InstalledManifest, ($ManifestObj | ConvertTo-Json -Depth 4), (New-Object System.Text.UTF8Encoding($false)))
 
     $UpdOut = & powershell -NoProfile -ExecutionPolicy Bypass -File $InstallScript -Mode Project -ProjectPath $SandboxRoot 2>&1
     $UpdExit = $LASTEXITCODE
     $UserPreserved = (Test-Path $UserFile) -and ((Get-Content -Path $UserFile -Raw -Encoding UTF8) -eq $Sentinel)
+    $OutsidePreserved = (Test-Path $OutsideFile) -and ((Get-Content -Path $OutsideFile -Raw -Encoding UTF8) -eq $OutsideSentinel)
     $StaleRemoved = -not (Test-Path $StaleFile)
-    Assert-Check "Update preserves user files untouched and cleans stale UPDI files" ($UpdExit -eq 0 -and $UserPreserved -and $StaleRemoved) ("Exit=$UpdExit; UserPreserved=$UserPreserved; StaleRemoved=$StaleRemoved")
+    Assert-Check "Update preserves user & external files, blocks traversal, and cleans valid stale files" (
+        $UpdExit -eq 0 -and $UserPreserved -and $OutsidePreserved -and $StaleRemoved
+    ) ("Exit=$UpdExit; UserPreserved=$UserPreserved; OutsidePreserved=$OutsidePreserved; StaleRemoved=$StaleRemoved")
 
     # 7d. Invalid project path returns non-zero exit code
     $BadPath = Join-Path $SandboxRoot 'non-existent-directory-xyz'

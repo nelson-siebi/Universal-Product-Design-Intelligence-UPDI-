@@ -4,6 +4,13 @@ All notable changes to **Universal Product Design Intelligence (UPDI)** will be 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-11-27
+
+### Security & Fixes
+- Hardened `scripts/install.ps1` stale-file cleanup with strict manifest path validation (`Test-SafeStaleManagedPath`): blocks path traversal (`..`), drive/UNC paths, symlinks/reparse points, and any deletion outside the UPDI target directory; restricts automatic stale removal strictly to previously managed `.md` files inside `modules/` and `resources/`, protecting personal files.
+- Expanded `scripts/validate.ps1` sandboxed installer tests to verify that traversal entries and root-level personal files injected into `.updi-manifest.json` are refused and preserved untouched.
+- Updated `docs/INSTALLATION.md` to document the manifest deletion boundaries.
+
 ## [1.0.0] - 2026-11-27
 
 ### Added

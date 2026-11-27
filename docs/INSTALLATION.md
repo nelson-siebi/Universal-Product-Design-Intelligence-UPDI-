@@ -55,7 +55,7 @@ When re-running `scripts/install.ps1` on an existing installation:
 1. The installer reads `.updi-manifest.json` in the target directory (if present).
 2. Only UPDI-managed files (`SKILL.md`, `modules/*`, `resources/*`, `.updi-manifest.json`) are copied or updated.
 3. Any custom files you placed inside the target skill directory (e.g., local notes or project-specific overrides) are **preserved untouched**.
-4. Stale UPDI-managed files from previous versions that no longer exist in the canonical source are cleaned up automatically without touching user files.
+4. Stale UPDI-managed `.md` files strictly inside `modules/` or `resources/` from previous versions that no longer exist in the canonical source are cleaned up automatically. All manifest paths are strictly validated against traversal, reparse points, and out-of-scope targets so files outside `modules/` and `resources/` or outside the UPDI installation folder can never be deleted.
 
 ---
 

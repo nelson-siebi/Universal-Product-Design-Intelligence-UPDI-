@@ -128,11 +128,68 @@ if ($IsUpdate -and (Test-Path -Path $ManifestPath -PathType Leaf)) {
     }
 }
 
+function Test-SafeStaleManagedPath {
+    param(
+        [string]$RelativePath,
+        [string]$TargetRoot
+    )
+
+    if ([string]::IsNullOrWhiteSpace($RelativePath)) { return $false }
+
+    # Reject any drive-qualified, UNC, absolute, or parent-traversal syntax
+    if ($RelativePath -match '(:|\.\.|^[/\\])') { return $false }
+
+    $NormalizedRel = ($RelativePath.Trim()) -replace '\\', '/'
+
+    # Strictly allow deletion ONLY for .md files directly inside modules/ or resources/
+    if ($NormalizedRel -notmatch '^(modules|resources)/[A-Za-z0-9][A-Za-z0-9._-]*\.md$') {
+        return $false
+    }
+
+    $NormalizedRoot = [System.IO.Path]::GetFullPath($TargetRoot).TrimEnd('\') + '\'
+    $CandidateFull = [System.IO.Path]::GetFullPath((Join-Path $TargetRoot ($NormalizedRel -replace '/', '\')))
+
+    # Enforce containment strictly inside the UPDI installation directory
+    if (-not $CandidateFull.StartsWith($NormalizedRoot, [System.StringComparison]::OrdinalIgnoreCase)) {
+        return $false
+    }
+
+    # Enforce containment strictly inside modules\ or resources\
+    $AllowedModules = $NormalizedRoot + 'modules\'
+    $AllowedResources = $NormalizedRoot + 'resources\'
+    $InAllowedSubdir = $CandidateFull.StartsWith($AllowedModules, [System.StringComparison]::OrdinalIgnoreCase) -or
+                       $CandidateFull.StartsWith($AllowedResources, [System.StringComparison]::OrdinalIgnoreCase)
+    if (-not $InAllowedSubdir) {
+        return $false
+    }
+
+    # Refuse to delete symbolic links / reparse points
+    if (Test-Path -Path $CandidateFull -PathType Leaf) {
+        $Item = Get-Item -Path $CandidateFull -Force
+        if (($Item.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) {
+            return $false
+        }
+        $ParentItem = Get-Item -Path (Split-Path -Parent $CandidateFull) -Force
+        if (($ParentItem.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0) {
+            return $false
+        }
+    }
+
+    return $true
+}
+
 $StaleFiles = @()
 foreach ($PrevRel in $PreviousManaged) {
-    if (-not $CanonicalFiles.Contains($PrevRel)) {
-        $StaleFiles += $PrevRel
+    $PrevStr = [string]$PrevRel
+    $NormalizedPrev = ($PrevStr.Trim()) -replace '\\', '/'
+    if ($CanonicalFiles.Contains($NormalizedPrev)) {
+        continue
     }
+    if (-not (Test-SafeStaleManagedPath -RelativePath $PrevStr -TargetRoot $TargetDir)) {
+        Write-Warning "Skipping unsafe or out-of-scope manifest entry: '$PrevStr'"
+        continue
+    }
+    $StaleFiles += $NormalizedPrev
 }
 
 # 6. Execute or preview installation

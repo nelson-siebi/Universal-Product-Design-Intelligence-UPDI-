@@ -5,7 +5,7 @@ description: >-
   visual quality assurance protocol for AI software development agents. Activate
   whenever designing, building, refactoring, or reviewing user interfaces and
   digital products across any domain, platform, complexity level, or technology stack.
-version: 1.0.0
+version: 1.0.1
 ---
 
 # Universal Product Design Intelligence (UPDI)
