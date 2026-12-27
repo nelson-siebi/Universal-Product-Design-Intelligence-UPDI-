@@ -4,6 +4,13 @@ All notable changes to **Universal Product Design Intelligence (UPDI)** will be 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.0] - 2026-12-27
+
+### Added & Refined
+- **Calibrated Border-Radius & Living Motion (`modules/brand-identity.md`)**: Prevents over-correcting into sharp `0px` corners across every project; requires domain-calibrated surface geometry (`0–2px` editorial/telemetry, `8–14px` streaming/product, `14–20px` warm consumer) and purposeful living micro-interactions (media hover zoom, quick-action reveals, tactile press, smooth modal/view transitions).
+- **Proactive UX Optimization & Rich Visual Media (`modules/brand-identity.md`)**: Instructs agents to proactively elevate the user's brief with high-value UX touches and deliver rich visual media (generated assets, curated placeholder photography, or richly illustrated domain visuals) instead of bare geometric placeholders.
+- **Strict Responsive Navigation Hygiene (`modules/responsive-design.md`)**: Bans jagged multi-row wrapping headers; enforces single-row desktop nav with expandable search and compact mobile headers with smooth navigation drawers.
+
 ## [2.1.0] - 2026-12-27
 
 ### Added & Hardened

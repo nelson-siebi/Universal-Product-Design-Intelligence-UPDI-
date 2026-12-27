@@ -44,17 +44,20 @@ Define all five identity anchors explicitly:
 4. **Color & Surface Temperature**:
    - Reject unexamined `#FFFFFF` + `#F8FAFC` + `#3B82F6` defaults, lavender-purple accents (`#8B5CF6`), AND reflex cream/beige palettes.
    - Choose a **surface polarity and temperature** grounded in the real domain, with an intentional **color distribution** (e.g., 60% primary canvas, 30% structural surface/ink, 10% decisive accent).
-5. **Single Layout Primitive & Card-Free Discipline**:
-   - **Commit to ONE strong layout primitive** (e.g., architectural hairline grid, full-bleed typographic bands, open split-screen workspace, interactive ledger/index) and repeat it consistently instead of mixing random card grids, stat banners, and step boxes.
-   - **Default to card-free composition**: Separate content using whitespace, alignment, typography, and structural dividers—never wrap content in **cards inside cards** (nested cards) or rounded boxes when open layout works better.
-   - **Original step & workflow patterns**: Never default to generic `01 / 02 / 03` numbered cards. Use domain-native progressive flows (expandable architectural ledger, live split configurator, interactive timeline rail, or command palette).
+5. **Surface Geometry, Layout Primitive & Living Motion**:
+   - **Calibrate border-radius to the domain—never hardcode `0px` everywhere**: Sharp `0–2px` fits Swiss editorial or industrial telemetry, while modern streaming, consumer, and productivity apps should use refined, cohesive radii (`8–14px` on media/controls, `16–20px` on warm consumer surfaces, `999px` on intentional pills). Two consecutive projects must not share the same corner geometry by habit.
+   - **Commit to ONE strong layout primitive** (e.g., cinema rails + EPG grid, architectural hairline ledger, open split-screen workspace) and avoid **nested cards** (cards inside cards).
+   - **Living micro-interactions (never ship a static, dead UI)**: Every interactive surface needs tactile feedback—hover elevation/zoom on media, quick-action reveals, active press feedback (`scale(0.97)`), smooth state/modal transitions (`180–280ms cubic-bezier(0.22, 1, 0.36, 1)`), and subtle live indicators where domain-appropriate (always respecting `prefers-reduced-motion`).
+   - **Original step & workflow patterns**: Never default to generic `01 / 02 / 03` numbered cards. Use domain-native progressive flows (expandable ledger, live configurator, interactive rail).
 
 ---
 
-## 3. Anti-Convergence & Copy Discipline
+## 3. Proactive Craft, Rich Visuals & Anti-Convergence
 
-- **Vary the canvas & layout grammar**: Break out of the repetitive *"eyebrow badge + centered H1 + 3 equal cards + alternating zig-zag"* formula.
-- **Human copy, zero AI phrasing**: Ban em-dash overuse (`—`), forced contrast clichés (*"Not a tool. A platform."*), and buzzword filler (*"Supercharge"*, *"Next-generation"*, *"World-class"*).
+- **Proactively elevate the user's brief**: Do not merely execute the bare minimum literally. Anticipate the UX optimizations that make the product genuinely delightful (e.g., expandable search, quick-preview hover actions, saved list/bookmarks, live filters, keyboard shortcuts) while respecting verified scope boundaries.
+- **Rich visual media—never bare wireframe rectangles**: For media-rich domains (streaming, e-commerce, hospitality, portfolios, editorial), never leave empty gray boxes or lazy 2-shape geometric placeholders. Generate custom visual assets when tools allow, use curated placeholder photography when online, or craft richly layered illustrated artwork with lighting, silhouettes, and atmosphere in self-contained environments.
+- **Vary the canvas & layout grammar**: Break out of both the *"eyebrow badge + centered H1 + 3 equal cards"* formula AND the *"everything square 0px flat"* over-correction.
+- **Human copy, zero AI phrasing**: Ban em-dash overuse (`—`), forced contrast clichés (*"Not a tool. A platform."*), and buzzword filler (*"Supercharge"*, *"Next-generation"*).
 - **Respect existing brands first**: In established codebases with existing brand tokens and fonts, **preserve and elevate** that identity rather than replacing it.
 
 ---

@@ -21,11 +21,13 @@ Never degrade desktop productivity with oversized mobile padding, and never make
 
 ---
 
-## 2. Navigation Adaptation
+## 2. Navigation Adaptation & Strict Nav Hygiene
 
-Transform navigation topology cleanly across breakpoints:
+Never let 6+ navigation links and a search input awkwardly wrap into jagged multi-row headers on tablet or mobile. Enforce disciplined navigation topology across container widths:
+
+- **Desktop single-row discipline (`>= 860px`)**: Keep primary brand left, concise top-level navigation links centered or left-aligned on **one clean horizontal line**, and utility controls (expandable search toggle/bar, saved items/notifications, profile avatar) cleanly grouped on the right.
+- **Compact mobile & narrow-container header (`< 860px`)**: Show **only** Brand + Search toggle + Menu button (hamburger/drawer trigger) in the top bar. Move secondary links into a **smooth slide-down or slide-over navigation drawer** (and optional clean single-row scrollable category pill strip below the header when browsing catalogs).
 - **Desktop sidebar** → collapsible rail on tablet → slide-over drawer or bottom navigation bar on mobile.
-- **Top horizontal nav** → concise primary links + accessible menu drawer on narrow screens.
 - **Contextual toolbars & filters** → collapse secondary actions into an overflow menu or filter sheet on mobile while keeping search and primary action reachable.
 
 ---
