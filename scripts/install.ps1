@@ -39,6 +39,8 @@ param(
     [Parameter(Mandatory = $false)]
     [string]$ProjectPath,
 
+    [switch]$IncludeEngineeringTeam,
+
     [switch]$DryRun
 )
 
@@ -258,12 +260,50 @@ $ManifestObject = [ordered]@{
 
 if ($DryRun) {
     Write-Host "  [DRY-RUN] Write manifest: $ManifestName ($($CanonicalFiles.Count) managed files)"
-    Write-Host "Dry-run completed successfully."
 }
 else {
     $JsonContent = $ManifestObject | ConvertTo-Json -Depth 4
     [System.IO.File]::WriteAllText($ManifestPath, $JsonContent, (New-Object System.Text.UTF8Encoding($false)))
     Write-Host "Installed $($CanonicalFiles.Count) UPDI files successfully into '$TargetDir'."
+}
+
+if ($IncludeEngineeringTeam) {
+    $EtpSource = Join-Path (Join-Path $RepoRoot 'companion-skills') 'engineering-team-protocol'
+    $EtpSkillFile = Join-Path $EtpSource 'SKILL.md'
+    if (-not (Test-Path -Path $EtpSkillFile -PathType Leaf)) {
+        Fail "Companion skill 'engineering-team-protocol' not found at '$EtpSource'."
+    }
+    $EtpTarget = Join-Path $SkillsRoot 'engineering-team-protocol'
+    $EtpResDir = Join-Path $EtpSource 'resources'
+    Write-Host "Installing companion skill: engineering-team-protocol -> $EtpTarget"
+    if ($DryRun) {
+        Write-Host "  [DRY-RUN] Copy: engineering-team-protocol/SKILL.md"
+        if (Test-Path -Path $EtpResDir -PathType Container) {
+            Get-ChildItem -Path $EtpResDir -Filter '*.md' -File | Sort-Object Name | ForEach-Object {
+                Write-Host "  [DRY-RUN] Copy: engineering-team-protocol/resources/$($_.Name)"
+            }
+        }
+    }
+    else {
+        if (-not (Test-Path -Path $EtpTarget -PathType Container)) {
+            New-Item -ItemType Directory -Path $EtpTarget -Force | Out-Null
+        }
+        Copy-Item -Path $EtpSkillFile -Destination (Join-Path $EtpTarget 'SKILL.md') -Force
+        if (Test-Path -Path $EtpResDir -PathType Container) {
+            $EtpTargetRes = Join-Path $EtpTarget 'resources'
+            if (-not (Test-Path -Path $EtpTargetRes -PathType Container)) {
+                New-Item -ItemType Directory -Path $EtpTargetRes -Force | Out-Null
+            }
+            Get-ChildItem -Path $EtpResDir -Filter '*.md' -File | Sort-Object Name | ForEach-Object {
+                Copy-Item -Path $_.FullName -Destination (Join-Path $EtpTargetRes $_.Name) -Force
+            }
+        }
+        Write-Host "Installed companion skill 'engineering-team-protocol' successfully into '$EtpTarget'."
+    }
+}
+
+if ($DryRun) {
+    Write-Host "Dry-run completed successfully."
 }
 
 exit 0

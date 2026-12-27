@@ -63,6 +63,7 @@ $RequiredFiles = @(
     '.gitignore',
     'modules/product-intelligence.md',
     'modules/ux-research.md',
+    'modules/brand-identity.md',
     'modules/visual-design.md',
     'modules/design-systems.md',
     'modules/interaction-design.md',
@@ -71,18 +72,24 @@ $RequiredFiles = @(
     'modules/accessibility.md',
     'modules/visual-quality-assurance.md',
     'resources/product-context-template.md',
+    'resources/aesthetic-archetypes.md',
     'resources/reference-analysis-framework.md',
     'resources/design-review-rubric.md',
     'resources/ux-ui-audit-checklist.md',
     'resources/responsive-validation-matrix.md',
     'resources/defect-severity-classification.md',
+    'companion-skills/engineering-team-protocol/SKILL.md',
+    'companion-skills/engineering-team-protocol/resources/architecture-spec-template.md',
+    'companion-skills/engineering-team-protocol/resources/code-review-checklist.md',
     'scenarios/multidomain-scenarios.md',
     'docs/ARCHITECTURE.md',
     'docs/INSTALLATION.md',
     'docs/USAGE.md',
     'docs/CONTRIBUTING.md',
     'scripts/install.ps1',
-    'scripts/validate.ps1'
+    'scripts/validate.ps1',
+    'scripts/install.sh',
+    'scripts/validate.sh'
 )
 
 $MissingFiles = @()
@@ -138,7 +145,7 @@ foreach ($Mod in $ModuleFiles) {
         $UnlinkedModules += $Mod.Name
     }
 }
-Assert-Check "All 9 modules exist and are registered in SKILL.md" ($ModuleFiles.Count -eq 9 -and $UnlinkedModules.Count -eq 0) ("Count=$($ModuleFiles.Count); Unlinked=$($UnlinkedModules -join ', ')")
+Assert-Check "All 10 modules exist and are registered in SKILL.md" ($ModuleFiles.Count -eq 10 -and $UnlinkedModules.Count -eq 0) ("Count=$($ModuleFiles.Count); Unlinked=$($UnlinkedModules -join ', ')")
 
 $ResourceFiles = Get-ChildItem -Path (Join-Path $RepoRoot 'resources') -Filter '*.md' -File
 $UnlinkedResources = @()
@@ -147,7 +154,7 @@ foreach ($Res in $ResourceFiles) {
         $UnlinkedResources += $Res.Name
     }
 }
-Assert-Check "All 6 resources exist and are registered in SKILL.md" ($ResourceFiles.Count -eq 6 -and $UnlinkedResources.Count -eq 0) ("Count=$($ResourceFiles.Count); Unlinked=$($UnlinkedResources -join ', ')")
+Assert-Check "All 7 resources exist and are registered in SKILL.md" ($ResourceFiles.Count -eq 7 -and $UnlinkedResources.Count -eq 0) ("Count=$($ResourceFiles.Count); Unlinked=$($UnlinkedResources -join ', ')")
 
 # ---------------------------------------------------------------------------
 # 4. Internal Markdown Relative Link Integrity
@@ -244,12 +251,12 @@ try {
     $InstalledManifest = Join-Path $ExpectedTarget '.updi-manifest.json'
     $InstalledMods = @(Get-ChildItem -Path (Join-Path $ExpectedTarget 'modules') -Filter '*.md' -File -ErrorAction SilentlyContinue)
     $InstalledRes = @(Get-ChildItem -Path (Join-Path $ExpectedTarget 'resources') -Filter '*.md' -File -ErrorAction SilentlyContinue)
-    Assert-Check "Fresh install populates SKILL.md, 9 modules, 6 resources, and manifest" (
+    Assert-Check "Fresh install populates SKILL.md, 10 modules, 7 resources, and manifest" (
         $FreshExit -eq 0 -and
         (Test-Path $InstalledSkill) -and
         (Test-Path $InstalledManifest) -and
-        $InstalledMods.Count -eq 9 -and
-        $InstalledRes.Count -eq 6
+        $InstalledMods.Count -eq 10 -and
+        $InstalledRes.Count -eq 7
     ) ("Exit=$FreshExit; Mods=$($InstalledMods.Count); Res=$($InstalledRes.Count)")
 
     # 7c. Safe update preserves user-created files, blocks traversal/out-of-scope manifest entries, and removes valid stale managed files

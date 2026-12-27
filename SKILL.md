@@ -1,11 +1,12 @@
 ---
 name: universal-product-design-intelligence
 description: >-
-  Core product design, UX/UI architecture, frontend engineering discipline, and
-  visual quality assurance protocol for AI software development agents. Activate
-  whenever designing, building, refactoring, or reviewing user interfaces and
-  digital products across any domain, platform, complexity level, or technology stack.
-version: 1.0.1
+  Core product design, distinctive brand & creative direction, UX/UI architecture,
+  frontend engineering discipline, and visual quality assurance protocol for AI
+  software development agents. Activate whenever designing, building, refactoring,
+  or reviewing user interfaces and digital products across any domain, platform,
+  complexity level, or technology stack.
+version: 2.0.0
 ---
 
 # Universal Product Design Intelligence (UPDI)
@@ -34,7 +35,7 @@ UPDI follows an 8-stage lifecycle whose depth scales proportionally to task scop
 1. **Discovery** — Audit existing codebase, constraints, goals, and available references.
 2. **Product Modeling** — Define domain context, actors, roles, workflows, and data boundaries.
 3. **UX Architecture** — Structure information architecture, task flows, and candidate layout topologies.
-4. **Design Strategy** — Establish visual direction, density, hierarchy, and principled reference synthesis.
+4. **Design Strategy & Brand Identity** — Lock a Creative Brief (Expressivity Level 1–5, named Aesthetic Archetype, typography/color temperature, signature layout motif), pass the Anonymity Test, and synthesize references without copying.
 5. **Design System** — Reuse, extend, or define semantic tokens, component primitives, and UI states.
 6. **Implementation** — Build clean, maintainable frontend code respecting existing architecture.
 7. **Validation** — Execute empirical multi-viewport browser inspection and ergonomic checks.
@@ -81,9 +82,10 @@ Translate product understanding into interface structure before writing UI code:
 - **Establish strict priorities**: Rank information and actions into primary, secondary, and tertiary tiers. Each screen or view must have an unmistakable primary purpose.
 - **Structure information architecture**: Group related data and controls by task logic and mental model, minimizing context switching, deep nesting, and redundant steps.
 - **Compare candidate interface architectures before selecting**: For non-trivial views or flows, evaluate 2–3 distinct structural options (e.g., master-detail vs. full-page drill-down, tabbed workspace vs. single scrollable view, collapsible sidebar vs. top navigation vs. command-driven layout) against task frequency, data density, cognitive load, viewport scalability, and technical fit. Commit to the strongest option and briefly state why alternatives were discarded.
-- **Select a coherent visual direction**: Define tone, surface treatment, density, and typographic character suited to the domain, audience, and brand constraints.
+- **Lock a distinctive brand & creative direction**: For new products or redesigns, calibrate an **Expressivity Level (1–5)** and lock a **Creative Brief** before writing tokens or CSS—naming an Aesthetic Archetype, intentional typography pairing (banning unexamined `Inter`/`Roboto`/`Arial` display defaults on greenfield sites), surface temperature, geometry, and 1–2 signature layout motifs (see `modules/brand-identity.md`).
+- **Pass the Anonymity Test**: Before coding, verify that stripping the logo and copy would not make the interface look like an interchangeable SaaS template or a clone of the previous site built.
 - **Analyze visual references strictly for principles**: When examining screenshots, live websites, apps, mockups, or multiple references simultaneously, dissect only transferable mechanics—composition, spatial proportions, vertical/horizontal rhythm, information density, typographic/contrast hierarchy, and interaction behaviors. Synthesize an original proposal; never copy layouts, brand signatures, or mechanically stitch references together.
-- **Enforce a strict anti-clutter and anti-generic policy**: Every component, container, divider, badge, icon, shadow, and motion effect must justify a concrete purpose (comprehension, navigation, status feedback, trust, or direct action). Reject identical repeating card grids, gratuitous gradients, arbitrary accent colors, systematic heavy rounding, decorative shadows, redundant status badges, ornamental icons, useless charts, oversized titles, repetitive sections, and nested boxes. Equally reject overly sparse, lifeless interfaces lacking clear visual identity.
+- **Enforce anti-slop AND anti-convergence discipline**: Reject both **AI slop** (identical repeating card grids, gratuitous purple/blue gradients, arbitrary neon accents, systematic heavy rounding, decorative shadows, redundant status badges, ornamental icons, useless charts, oversized utility titles) and **Minimalist SaaS Convergence** (defaulting every distinct product into the exact same neutral-gray, 1px-hairline clone). Every component must justify its purpose while carrying authentic visual character.
 
 ---
 
@@ -153,7 +155,7 @@ Treat unverified UI code as incomplete:
 
 ## 8. Modular Architecture & Progressive Consultation
 
-UPDI is structured as this central core plus nine specialized domain modules under `modules/` and operational templates under `resources/`.
+UPDI is structured as this central core plus ten specialized domain modules under `modules/` and seven operational templates under `resources/`. For end-to-end software engineering discipline (architecture specs, strict TDD, sub-agent task isolation, two-stage code review, systematic debugging, and Git hygiene), pair UPDI with the companion skill `engineering-team-protocol`.
 
 ### How to Consult Modules & Resources
 
@@ -167,7 +169,8 @@ UPDI is structured as this central core plus nine specialized domain modules und
 | :--- | :--- | :--- |
 | **Product Intelligence** | [modules/product-intelligence.md](./modules/product-intelligence.md) | During Discovery & Product Modeling for ambiguous domains, multi-role workflows, permissions, or specialized verticals. |
 | **UX Research** | [modules/ux-research.md](./modules/ux-research.md) | During UX Architecture to model users, journeys, mental models, information architecture, cognitive load, and progressive disclosure. |
-| **Visual Design** | [modules/visual-design.md](./modules/visual-design.md) | During Design Strategy to define artistic direction, composition, proportions, typography, color, surfaces, references, and anti-generic discipline. |
+| **Brand Identity & Creative Direction** | [modules/brand-identity.md](./modules/brand-identity.md) | During Design Strategy for new products, landing pages, or redesigns to lock a distinctive Creative Brief, calibrate Expressivity (1–5), ban default LLM fonts, and pass the Anonymity Test. |
+| **Visual Design** | [modules/visual-design.md](./modules/visual-design.md) | During Design Strategy to execute composition, proportions, typography, color temperature, surfaces, references, and anti-slop/anti-convergence discipline. |
 | **Design Systems** | [modules/design-systems.md](./modules/design-systems.md) | During Design System work to architect tokens, semantic colors, component variants/states, theming, documentation, and visual debt control. |
 | **Interaction Design** | [modules/interaction-design.md](./modules/interaction-design.md) | When specifying or building forms, validation, feedback, modals, menus, tables, filters, search, keyboard flows, and error prevention. |
 | **Frontend Engineering** | [modules/frontend-engineering.md](./modules/frontend-engineering.md) | Before and during Implementation to govern component boundaries, state separation, API integration, performance, and multi-framework discipline. |
@@ -180,8 +183,9 @@ UPDI is structured as this central core plus nine specialized domain modules und
 | Resource | Path | Purpose |
 | :--- | :--- | :--- |
 | **Product Context Template** | [resources/product-context-template.md](./resources/product-context-template.md) | Capture domain model, roles, constraints, and verified vs. assumed features. |
+| **Aesthetic Archetypes** | [resources/aesthetic-archetypes.md](./resources/aesthetic-archetypes.md) | Catalog of 10 contrasting aesthetic directions + Locked Creative Brief template to ensure every product has a unique identity. |
 | **Reference Analysis Framework** | [resources/reference-analysis-framework.md](./resources/reference-analysis-framework.md) | Deconstruct visual references into transferable principles without copying. |
-| **Design Review Rubric** | [resources/design-review-rubric.md](./resources/design-review-rubric.md) | Evaluate architectural choices, hierarchy, and anti-generic discipline pre-code. |
+| **Design Review Rubric** | [resources/design-review-rubric.md](./resources/design-review-rubric.md) | Evaluate architectural choices, hierarchy, anti-slop discipline, and the Anonymity Test pre-code. |
 | **UX/UI Audit Checklist** | [resources/ux-ui-audit-checklist.md](./resources/ux-ui-audit-checklist.md) | Audit existing interfaces for usability, consistency, and visual debt. |
 | **Responsive Validation Matrix** | [resources/responsive-validation-matrix.md](./resources/responsive-validation-matrix.md) | Systematic multi-viewport and input-modality test grid. |
 | **Defect Severity Classification** | [resources/defect-severity-classification.md](./resources/defect-severity-classification.md) | Triage visual, ergonomic, and functional regressions before release. |

@@ -4,6 +4,19 @@ All notable changes to **Universal Product Design Intelligence (UPDI)** will be 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-12-27
+
+### Added
+- **Brand Identity & Creative Direction (`modules/brand-identity.md`)**: New 10th specialized module introducing the 5-level **Expressivity Calibration Scale**, the mandatory **Locked Creative Brief** pre-token gate, default LLM font bans (`Inter`, `Roboto`, `Open Sans`, `Arial` for greenfield display headings), anti-convergence discipline, and the **Anonymity Test**.
+- **Aesthetic Archetypes Catalog (`resources/aesthetic-archetypes.md`)**: New 7th operational resource providing 10 contrasting aesthetic archetypes (Swiss Editorial, Warm Tactile Craft, Industrial Neo-Brutalist, High-Contrast Luxury Monograph, Precision Telemetry, Civic Authority, Playful Kinetic Consumer, Atmospheric Dark Studio, Dense Financial Ledger, Structured Modular Workbench) plus a ready-to-fill Locked Creative Brief template.
+- **Companion Skill — Engineering Team Protocol (`companion-skills/engineering-team-protocol/`)**: Standalone Agent Skill (`SKILL.md` + `architecture-spec-template.md` + `code-review-checklist.md`) encoding senior engineering team roles: Staff Architect specs, surgical minimal diffs, strict TDD (Red-Green-Refactor), sub-agent task isolation, Two-Stage Independent Code Review, Systematic Root-Cause Debugging, and Git hygiene.
+- **Cross-Platform Tooling (`scripts/install.sh`, `scripts/validate.sh`)**: Zero-dependency Bash installer and validation suite for Linux/macOS alongside updated PowerShell scripts (`-IncludeEngineeringTeam` support).
+
+### Changed
+- **Core Orchestrator (`SKILL.md`)**: Upgraded to `2.0.0`; integrated Stage 4 *Design Strategy & Brand Identity*, Locked Creative Brief, Expressivity Calibration, Anonymity Test, anti-slop + anti-convergence policy, and updated module/resource registries (10 modules, 7 resources).
+- **Visual Design (`modules/visual-design.md`)**: Removed accidental minimalist SaaS convergence bias; aligned surface separation, color temperature, typography, and motion physics with the product's Expressivity Level (1–5) and Aesthetic Archetype.
+- **Design Review Rubric (`resources/design-review-rubric.md`)**: Added Section 4 (*Brand Identity & Anti-Convergence Check / Anonymity Test*).
+
 ## [1.0.1] - 2026-11-27
 
 ### Security & Fixes

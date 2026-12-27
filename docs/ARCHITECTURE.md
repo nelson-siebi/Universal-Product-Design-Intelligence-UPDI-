@@ -6,9 +6,10 @@ UPDI separates **universal orchestration** from **deep domain guidance** using t
 
 1. **Discovery Metadata (`SKILL.md` YAML frontmatter)**: Always lightweight (`name`, `description`, `version`) so host agents decide accurately when to activate UPDI without bloating base context.
 2. **Central Core (`SKILL.md`)**: Governs agent posture, the 8-stage adaptive methodology, universal vs. context-dependent UX/UI rules, technical discipline, empirical QA gates, and module triggers.
-3. **Specialized Modules (`modules/*.md`)**: Nine focused specifications loaded strictly on demand when the active workflow stage requires deep guidance.
-4. **Operational Resources (`resources/*.md`)**: Reusable checklists, templates, and severity rubrics referenced by both the core and modules.
-5. **Multidomain Scenarios (`scenarios/multidomain-scenarios.md`)**: Non-runtime calibration benchmarks proving UPDI adapts across contrasting industries.
+3. **Specialized Modules (`modules/*.md`)**: Ten focused specifications loaded strictly on demand when the active workflow stage requires deep guidance (including `brand-identity.md` for distinctive per-project visual direction).
+4. **Operational Resources (`resources/*.md`)**: Seven reusable catalogs, checklists, templates, and severity rubrics referenced by both the core and modules.
+5. **Companion Skills (`companion-skills/*/`)**: Independent, composable Agent Skills designed to pair cleanly with UPDI without bloating its core context—starting with `engineering-team-protocol` for senior software engineering team execution.
+6. **Multidomain Scenarios (`scenarios/multidomain-scenarios.md`)**: Non-runtime calibration benchmarks proving UPDI adapts across contrasting industries.
 
 ---
 
