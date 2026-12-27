@@ -39,11 +39,18 @@ Never let wide tables trigger unintended page-level horizontal scrolling. Choose
 
 ---
 
-## 4. Overflow, Wrapping & Fluid Layout
+## 4. Automatic & Intrinsic Responsive Engineering
 
-- **Zero accidental horizontal overflow** at any supported viewport width (`320px`/`375px` up to `1920px+`).
-- Handle long strings defensively: user names, emails, URLs, localized labels (German/French strings often run 20–35% longer than English), and large currency amounts (`overflow-wrap: anywhere`, `min-width: 0` on flex/grid children, deliberate truncation with accessible full text).
-- Use fluid grids (`minmax()`, `clamp()`, container queries where supported) to prevent awkward intermediate breakpoints (e.g., 768px–1024px tablets).
+Never rely on brittle breakpoint cliffs (`text-4xl sm:text-5xl`, rigid `lg:grid-cols-12`, or fixed pixel widths like `w-36`) that break at intermediate widths, side-panes, or split screens. Build layouts that adapt **automatically**:
+
+- **Fluid typography & spacing with `clamp()`**: Scale display headings, section padding, and gaps continuously between `360px` and `1440px` (e.g., `font-size: clamp(1.85rem, 1rem + 3.2vw, 3.75rem);`, `padding-inline: clamp(1rem, 4vw, 3.5rem);`) so heroes never explode on mobile or look tiny on wide monitors.
+- **Container Queries (`@container`) over viewport-only guesses**: Mark major sections, heroes, and panels with `container-type: inline-size` so layouts reflow cleanly based on their **actual parent container width** (essential for drawers, split views, embeds, and side-panes), not just `window.innerWidth`.
+- **Intrinsic CSS Grids**: Prefer `grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr))` and fluid asymmetric splits over hardcoded column spans that crush content between `640px` and `1024px`.
+- **Optical wrapping & zero overflow**:
+  - Apply `text-wrap: balance` to headings and `text-wrap: pretty` to body paragraphs to prevent ugly orphan lines.
+  - Enforce `min-width: 0` on flex/grid children, `max-width: 100%` on media, and **zero fixed pixel widths** on progress bars, meters, or interactive controls.
+  - Use dynamic viewport units (`svh`/`dvh`) rather than brittle `100vh` on mobile, and guarantee **zero accidental horizontal overflow** from `320px` to `1920px+`.
+  - Handle long strings defensively (French/German labels often run 20–35% longer than English).
 
 ---
 

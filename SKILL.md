@@ -6,7 +6,7 @@ description: >-
   software development agents. Activate whenever designing, building, refactoring,
   or reviewing user interfaces and digital products across any domain, platform,
   complexity level, or technology stack.
-version: 2.0.0
+version: 2.1.0
 ---
 
 # Universal Product Design Intelligence (UPDI)

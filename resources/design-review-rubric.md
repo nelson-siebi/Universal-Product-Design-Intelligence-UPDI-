@@ -19,12 +19,13 @@ Use this rubric before writing implementation code (between **Design Strategy** 
 - [ ] Zero gratuitous gradients, nested boxes, redundant status pills, oversized utility titles, or repetitive filler sections exist.
 - [ ] The interface avoids both AI slop and sterile, personality-free wireframes.
 
-## 4. Brand Identity & Anti-Convergence Check (The Anonymity Test)
-- [ ] A **Locked Creative Brief** is defined before writing tokens/CSS (Expressivity Level 1–5, named Aesthetic Archetype, Typography pairing, Color/Surface temperature, Surface geometry & motion, Signature layout motif).
-- [ ] Greenfield display/brand typography avoids unexamined LLM defaults (`Inter`, `Roboto`, `Open Sans`, `Arial`) unless mandated by an existing codebase.
-- [ ] **Anonymity Test passed**: Even with logo and copy removed, this interface has a distinct identity and cannot be mistaken for a generic SaaS template or a clone of previous projects.
+## 4. Brand Identity & Anti-Slop Check (The Anonymity & 16-Tell Test)
+- [ ] A **Locked Creative Brief** is defined before writing tokens/CSS (Expressivity Level 1–5, named Aesthetic Archetype, Color/Surface temperature, Single Layout Primitive).
+- [ ] **Font Cohesion**: Max 1–2 deliberate font families (never 3 mismatched fonts in a hero, never the "italic serif single accent word" cliché, never unexamined `Inter`/`Roboto` defaults, and single cohesive stack when web fonts are unavailable).
+- [ ] **Card-Free & Single Primitive**: Zero nested cards (cards inside cards), zero eyebrow badges above `H1`, zero colored left-border cards, zero generic `01 / 02 / 03` step boxes, zero pulsing status dots.
+- [ ] **Anonymity Test passed**: Even with logo and copy removed, this interface has a distinct identity and triggers zero AI slop tells (2022 Purple, Claude Beige/Italic, GPT Sticker, or Minimalist shadcn clone).
 
-## 5. Universal Standards & Technical Fit
-- [ ] Typography scale, semantic color contrast, spacing rhythm, and keyboard/screen-reader accessibility are accounted for.
+## 5. Automatic Responsive & Technical Fit
+- [ ] **Intrinsic Responsive**: Uses fluid `clamp()` typography/spacing, CSS `@container` queries on major sections/heroes, `auto-fit`/`minmax(min(100%, ...), 1fr)` grids, `text-wrap: balance/pretty`, and zero fixed-width bars/controls.
+- [ ] Typography scale, semantic color contrast (WCAG AA+), spacing rhythm, and keyboard/screen-reader accessibility are accounted for.
 - [ ] Existing codebase tokens, component primitives, and framework conventions are reused rather than duplicated.
-- [ ] Responsive behavior for tables, navigation, and dense controls is defined before coding.

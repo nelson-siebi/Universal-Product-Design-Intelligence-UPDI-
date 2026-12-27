@@ -4,6 +4,13 @@ All notable changes to **Universal Product Design Intelligence (UPDI)** will be 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] - 2026-12-27
+
+### Added & Hardened
+- **Deterministic Anti-AI-Slop Rules (`modules/brand-identity.md`, `modules/visual-design.md`, `resources/design-review-rubric.md`)**: Grounded in empirical 2026 AI slop audits (Impeccable 69 tells & Krebs 16 patterns), UPDI now explicitly bans all four AI visual failure modes—including **Editorial "Claude" Slop** (reflex cream/beige + italic serif single accent word + uppercase eyebrow badge above `H1`), **Nested Cards**, **3-font hero soup**, colored left-border cards, pulsing status dots, and generic `01 / 02 / 03` step boxes.
+- **Typography Cohesion & Card-Free Composition**: Enforces max 1–2 cohesive font families (single native stack in CSP/offline sandboxes), single repeating layout primitive, and open architectural composition without boxes-inside-boxes.
+- **Automatic & Intrinsic Responsive Engineering (`modules/responsive-design.md`)**: Mandates fluid `clamp()` typography & spacing, CSS `@container` queries on major heroes/panels, intrinsic `repeat(auto-fit, minmax(min(100%, ...), 1fr))` grids, `text-wrap: balance/pretty`, `svh`/`dvh`, and zero fixed pixel widths.
+
 ## [2.0.0] - 2026-12-27
 
 ### Added

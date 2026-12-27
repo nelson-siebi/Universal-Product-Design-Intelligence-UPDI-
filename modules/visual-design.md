@@ -65,8 +65,22 @@ When provided with screenshots, live sites, apps, mockups, or multiple reference
 
 ---
 
-## 7. Anti-Generic & Anti-Convergence Discipline
+## 7. Anti-Slop & Anti-Convergence Discipline (Deterministic Checklist)
 
-Actively audit and eliminate **both** common AI visual failure modes:
-- **Failure Mode A — AI Slop**: identical repeating card grids for unrelated data, gratuitous purple/blue gradients, arbitrary neon/accent colors, systematic oversized `border-radius` on every element, heavy blurred drop shadows, redundant status badges/pills on every row, decorative icons next to every heading, useless sparklines/charts, disproportionately giant hero titles on utility tools, or repetitive alternating marketing sections.
-- **Failure Mode B — Minimalist SaaS Convergence**: defaulting every distinct brand or product into the exact same neutral-gray, 1px-hairline, `Inter`-font clone. Restraint means **high signal-to-noise ratio and deliberate craft**, never erasing brand character or repeating the same minimalist template across projects.
+Actively eliminate **all four** AI visual failure modes (2022 Purple/Glass Slop, Editorial "Claude" Slop, Sticker "GPT" Slop, and Minimalist SaaS Convergence). Before shipping any interface, verify **zero** of these deterministic AI tells leak through:
+
+- **Typography tells (BANNED)**:
+  - Mixing 2–3 unrelated fonts inside a hero or card (especially mismatched fallback `Georgia` + `Segoe UI` + `monospace` soup).
+  - The **"italic serif single accent word"** cliché inside a display headline.
+  - Reflex `Inter`, `Roboto`, `Space Grotesk + Instrument Serif` combos on greenfield sites.
+  - All-caps micro-eyebrow labels or pill badges stacked above the main `H1` headline.
+  - Unbalanced headlines with orphan stub words (always apply `text-wrap: balance` on headings and `text-wrap: pretty` on paragraphs).
+- **Card & Layout tells (BANNED)**:
+  - **Nested cards** (cards inside cards inside cards). Prefer open, card-free composition separated by whitespace, alignment, and crisp structural rules.
+  - Identical 3-column icon-topped feature cards or `01 / 02 / 03` numbered step boxes.
+  - Thick colored left-border accent cards (`border-left: 3px solid ...`).
+  - Decorative hero KPI stat banners (`10M+`, `99.9%`) unrelated to live user tasks.
+- **Surface, Motion & Copy tells (BANNED)**:
+  - Gratuitous purple/lavender gradients, ambient radial glows, frosted glassmorphism, or pulsing green status dots.
+  - Bounce/elastic spring overshoot on dialogs (use crisp `ease-out` / damped motion, animate only `transform` and `opacity`).
+  - AI copywriting clichés: em-dash overuse (`—`), *"Not X. Y."* forced contrasts, and empty hype (*"Supercharge"*, *"Next-gen"*).
