@@ -84,3 +84,22 @@ Actively eliminate **all four** AI visual failure modes (2022 Purple/Glass Slop,
   - Gratuitous purple/lavender gradients, ambient radial glows, frosted glassmorphism, or pulsing green status dots.
   - Bounce/elastic spring overshoot on dialogs (use crisp `ease-out` / damped motion, animate only `transform` and `opacity`).
   - AI copywriting clichés: em-dash overuse (`—`), *"Not X. Y."* forced contrasts, and empty hype (*"Supercharge"*, *"Next-gen"*).
+
+
+---
+
+## 8. Route Composition and Distinctive First Views (Blocking for Major Design)
+
+Before coding, inventory routes and their primary task, dominant content, first meaningful action and information density. Compare three different structures rather than three color variants. Include a no-hero option. Choose one route-specific composition, with one functional visual focal point.
+
+- Operational console: begin with real workspace/task state, a live table, editor or domain-specific work surface; no marketing hero.
+- Content/catalog: lead with relevant content, search/filter controls, or curated media.
+- Product introduction: use an informative visual, product workflow preview, editorial narrative, or another defensible composition; a hero is optional, not a required component.
+- Detail/settings flows: foreground the subject and controls without repeating the homepage introduction.
+- Adjacent sections must vary composition when their content requires it (timeline, table, editorial band, interactive configurator); do not alternate layouts merely for novelty or repeat card-grid fillers.
+
+Record a first-viewport fingerprint for every primary route: navigation location, focal content, alignment, dominant geometry, and main action. Compare fingerprints on desktop and mobile; common app shell is fine, cloned content structure across different tasks is not. Preserve the shared visual system.
+
+## 9. Meaningful Motion and Visual Assets
+
+Write a motion plan tied to actions (open inspector, sort, save, state transition, live data update); state trigger, purpose, duration and reduced-motion fallback. Do not animate every element on scroll, make navigation depend on animation, or use animations that move focus or obscure incident status. Prefer transform/opacity, and test keyboard/touch and reduced motion. Media must serve the task or story and be licensed; do not substitute unrelated stock photos for operational data or fabricate dashboards. No animation requirement for a screen whose best UX is static.

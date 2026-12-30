@@ -55,3 +55,31 @@ Classify every detected issue using [defect-severity-classification.md](../resou
 If a live browser, dev server, or simulator cannot be run in the current environment:
 - Execute thorough static checks (layout flow, responsive classes/media queries, token contrast, semantic HTML, ARIA attributes, build/type checks).
 - Explicitly report what was **verified statically** and what remains **unverified visually**—never claim visual perfection without live inspection.
+
+
+---
+
+## Release Gate: Rendered Typography, Composition and Motion
+
+For a new screen or major redesign, collect the following evidence against actual rendered output, not just screenshots of source code:
+
+1. **Typography contract**: record intended family/role, fallback stack, weight/style, and target language. Wait for fonts to settle (e.g. `document.fonts.ready` on web), inspect network/actual rendered fonts when devtools supports it, and verify fallback in a blocked-font test. Inspect computed `fontFamily`, `fontStyle`, `fontWeight`, and `color` on every visible heading and every text-bearing descendant. Divergence from its heading role is a FAIL unless an explicit exception is documented. Computed font-family lists alone do not prove which font rendered. Native platforms use equivalent runtime inspection.
+2. **Composition matrix**: capture primary routes at mobile, desktop and relevant intermediate widths (including signed-in/empty/error). List each route's focal content, primary action and first-view layout. Compare against the locked alternatives, including the no-hero option. A repeated promotional hero or generic card stack on operational routes is a FAIL; a shared navigation shell is not.
+3. **Motion**: exercise important transitions via pointer, keyboard and touch; enable reduced motion and verify all content/actions remain usable without movement. Check no clipping, focus loss, interaction-blocking animation or layout shifts. Static screens can pass if motion adds no value.
+4. **Evidence record**: route, viewport, state, screenshot location, observed defect, fix and retest outcome. Mark unavailable tests UNVERIFIED. Do not claim success solely from an automated screenshot or a CSS lint pass.
+
+Illustrative web audit (adapt selector to actual headings; output is a candidate list to review, not a font-rendering proof):
+```js
+await document.fonts.ready;
+const roles = ['fontFamily','fontStyle','fontWeight','color'];
+const anomalies = [...document.querySelectorAll('h1,h2,h3,h4,[role="heading"]')]
+  .filter(h => h.getClientRects().length)
+  .flatMap(h => [...h.querySelectorAll('*')]
+    .filter(n => n.getClientRects().length &&
+      [...n.childNodes].some(t => t.nodeType === 3 && t.textContent.trim()))
+    .map(n => ({heading: h.textContent.trim().slice(0,100),
+      fragment: n.textContent.trim().slice(0,80),
+      differences: roles.filter(k => getComputedStyle(n)[k] !== getComputedStyle(h)[k])}))
+    .filter(x => x.differences.length));
+console.table(anomalies);
+```

@@ -25,16 +25,16 @@ Never reuse the same archetype across unrelated projects without strong domain j
 
 ## 2. Locked Creative Brief Template
 
-Fill this out concisely (5–8 lines) before defining tokens or writing UI code for any new product, screen family, or redesign:
+Fill this out concisely before defining tokens or writing UI code for any new product, screen family, or redesign:
 
 ```markdown
 ### Locked Creative Brief
 - **Product & Audience**: [What the product is, who uses it, and in what context]
 - **Expressivity Level**: [1–5] — [1-sentence rationale]
 - **Aesthetic Archetype**: [Archetype name or hybrid synthesis]
-- **Typography Signature**: Display = `[Font A]` | Body = `[Font B]` | Mono/Data = `[Font C or N/A]`
+- **Typography Signature**: Primary = `[family and fallback]` | Heading/body weights = `[roles]` | Optional second proportional family = `[N/A or isolated role and rationale]` | Functional code/log mono = `[N/A or family]` | Heading exceptions = `[none or documented]`
 - **Color & Surface Temperature**: Canvas `[mood/role]`, Elevated `[mood/role]`, Ink `[mood/role]`, Accent `[mood/role]`
 - **Surface Geometry & Motion**: Radii `[sharp / balanced / soft]`, Separation `[borders / tonal / elevation]`, Motion `[instant / crisp / tactile spring]`
-- **Signature Layout Motif**: [1–2 concrete structural choices that make this product unmistakable]
+- **First-view options**: [Three distinct compositions including no hero; chosen option and why]\n- **Route composition map**: [Main routes, focal content and primary action; shared grammar rather than repeated structure]\n- **Signature Layout Motif**: [1–2 concrete structural choices that make this product unmistakable]
 - **Anonymity Test**: [Why this will NOT look like a generic SaaS template even without the logo]
 ```
