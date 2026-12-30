@@ -1,6 +1,6 @@
 # Universal Product Design Intelligence (UPDI)
 
-**Version**: `2.2.0`  
+**Version**: `2.3.0`  
 **License**: [MIT](./LICENSE)
 
 **Universal Product Design Intelligence (UPDI)** is a modular, reusable Agent Skill for AI software development agents. It equips coding agents to understand digital products before designing their interfaces—delivering distinctive per-project brand identity, coherent UX/UI architecture, disciplined frontend engineering, and empirical visual quality assurance across any sector, platform, complexity level, or technology stack.
