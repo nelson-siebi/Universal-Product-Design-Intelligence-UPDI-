@@ -6,7 +6,7 @@ description: >-
   software development agents. Activate whenever designing, building, refactoring,
   or reviewing user interfaces and digital products across any domain, platform,
   complexity level, or technology stack.
-version: 2.2.0
+version: 2.3.0
 ---
 
 # Universal Product Design Intelligence (UPDI)
@@ -22,6 +22,8 @@ Apply these behavioral rules before and throughout execution:
 - **Think before coding**: Complete context analysis, product framing, and structural design reasoning before creating or modifying implementation files.
 - **Exhaust available context first**: Inspect repository files, documentation, schemas, routes, components, and conversation history before asking questions. Never ask the user to repeat information already present or inferable from the project.
 - **Clarify only blocking unknowns**: Ask concise, targeted questions strictly when critical business rules, user goals, or technical constraints are missing and cannot be safely deduced.
+- **Require a composition decision, not a hero by default**: For new entry pages, compare at least three materially distinct first-view compositions, including one with no marketing hero. For authenticated/product screens lead with the actual task, not a promotional banner. Freeze a route-by-route composition map before implementation.
+- **Make typography an enforceable contract**: One proportional family per screen by default, an optional second family only for a documented, separate semantic role; monospace only for functional code/logs. Every heading is a single coherent family and style, including its inline descendants. Do not change font, style, weight or color for a random accent word. Explicit user/brand-approved emphasis and semantic links/code are exceptions; document them. Validate computed styles in the rendered DOM, not CSS declarations alone.
 - **Reject generic output**: Avoid interchangeable boilerplate layouts, arbitrary visual clichés, and unexamined defaults. Anchor every layout and component choice in the specific domain and user workflow.
 - **Calibrate sophistication to purpose**: Match visual richness, motion, and component complexity to the product's operational reality—avoiding both ornamental clutter and sterile, personality-free interfaces.
 - **Justify structural decisions**: Articulate brief, concrete rationale (user workflow, cognitive load, domain constraint, or technical maintainability) for significant product, UX, and architectural choices.
@@ -149,7 +151,8 @@ Treat unverified UI code as incomplete:
 | **Responsiveness & Restraint** | All target viewports render without horizontal overflow or clipping, and zero superfluous components or decorative clutter remain. |
 | **Domain Fit & Integrity** | Visual and structural choices match the product context while preserving all existing business logic and data flows. |
 
-5. **Never claim unverified perfection**: Never declare an interface complete, polished, or defect-free without empirical inspection. If live rendering cannot be executed due to environment constraints, perform thorough static verification against the grid above and explicitly report what could not be visually verified.
+5. **Require evidence for a major design change**: Record the chosen entry composition and rejected alternatives; document typography roles and any exceptions; capture actual screenshots of each main route at representative widths. Inspect computed font family/style/weight on heading descendants, actual font availability, repeated layout fingerprints, reduced-motion behavior, and states against the visual QA module. A missing check is unverified, not a pass. Correct failed checks before declaring readiness.
+6. **Never claim unverified perfection**: Never declare an interface complete, polished, or defect-free without empirical inspection. If live rendering cannot be executed due to environment constraints, perform thorough static verification against the grid above and explicitly report what could not be visually verified.
 
 ---
 
