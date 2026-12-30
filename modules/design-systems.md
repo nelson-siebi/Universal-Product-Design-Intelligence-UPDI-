@@ -28,7 +28,7 @@ In existing codebases, **inspect and adopt existing token systems** (CSS custom 
 
 ## 2. Core System Scales
 
-- **Typography scale**: Define explicit semantic roles (`display`, `heading-lg`, `heading-md`, `heading-sm`, `body`, `body-sm`, `label`, `caption`, `code`) bundling font size, line height, weight, and letter spacing.
+- **Typography role contract**: Define one primary proportional family and fallback by default; optional second proportional family only for a separate semantic role with justification. Functional code/log monospace is not decorative heading typography. Keep heading descendants on the same typography/color role unless a documented semantic or brand exception requires otherwise.\n- **Typography scale**: Define explicit semantic roles (`display`, `heading-lg`, `heading-md`, `heading-sm`, `body`, `body-sm`, `label`, `caption`, `code`) bundling font size, line height, weight, and letter spacing.
 - **Spacing scale**: Enforce a predictable modular base (e.g., 4px / 0.25rem progression: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64) for padding, gaps, and layout margins—eliminate arbitrary magic numbers (`13px`, `27px`).
 - **Breakpoints & containers**: Standardize responsive breakpoints and max content widths across the entire application so views align consistently.
 - **Radii & elevation**: Restrict border radii and shadow/elevation levels to a small, purposeful set (e.g., sharp/compact for dense enterprise tools vs. softer radii for consumer apps).
